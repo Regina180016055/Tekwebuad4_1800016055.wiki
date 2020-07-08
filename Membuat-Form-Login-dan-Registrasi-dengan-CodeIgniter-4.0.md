@@ -3,7 +3,7 @@ NIM : 1800016055
 Kelas : B
 
 
-# Membuat Form Login dan Registrasi dengan CodeIgniter 4.0
+# Bagaimana Cara Membuat Form Login dan Registrasi dengan CodeIgniter 4.0 ? Yuk Simak Langkah-Langkah Pembuatannya!!
 CodeIgniter 4 adalah salah satu framework yang dapat digunakan untuk membuat aplikasi salah satunya membuat form login dan register. Selanjutnya menjelaskan mengenai langkah pembuatannya 🥇 
 
 ## Langkah Pembuatan
@@ -41,6 +41,27 @@ CodeIgniter 4 adalah salah satu framework yang dapat digunakan untuk membuat apl
 Caranya dengan menambahkan sedikit code { } pada bagian buat akun. Tujuan dari menambahkan code tersebut agar ketika kita mengklik { Buat Akun } maka akan secara otomatis berpindah ke laman register.
 
 ### Membuat Login Form Terhubung dengan Database
-1. 
+1. Pertama karena pada template tidak ada { name } pada tombol button, maka kita beri name terlebih dahulu. Untuk code nya cukup { name=”login” } , seperti berikut ini :
+2. Kemudian kita mengecek apakah tombol button berfungsi jika kita klik tombol Login . Yaitu dengan memberi code logika { if (isset($_POST[‘login’])) { echo”Tombol berhasil”; ?> } seperti berikut ini :
+3. Kemudian kita mengakses login form, dan isi email dan kata sandinya. Dikarenakan disini belum masuk pada koneksi dengan data yang berada di database. Jadi datanya bisa sembarang seperti dicontoh berikut ini :
+4. Setelah itu kita membuat file koneksi terlebih dahulu. Untuk codenya { } , disini perintah mysqli_connect itu menghubung kan ke sql atau database. Kemudian (“localhost”,”root”,””,”prak”) itu maksudnya localhost karena kita berada di dalam folder htdoc xampp, root itu user dari database, yang kosong itu merupakan katasandi database { jika ada diisi, dan jika tidak ada bisa dikosongkan } , dan prak itu adalah nama database yang kita buat tadi. Contohnya kurang lebih seperti berikut ini :
+5. Kemudian kita buat button login jika diklik maka akan mengakses koneksi yang telah kita bua tadi. Yaitu dengan code { include"../koneksi.php";} , ../ itu maksudnya letak file koneksi.php berada di luar folder Views. Contohnya seperti berikut ini :
+6. Kemudian kita membuat variabel inputan data, dengan code {$email = $_POST['email'];$password = $_POST['password'];} , $email dan $password merupakan variabel. Kemudian [‘email] dan [‘password’] itu merupakan data yang nantinya kita input di login form. Jadi pada proses ini juga dilakukan penyimpanan data yang diPOST melalui kolom email dan password. Untuk contoh kodingannya kurang lebih seperti berikut ini :
+7. Lanjut ke dalam proses pengecekan data yang diinput dengan yang ada didatabase. Codenya {$cek_email = mysqli_query( $conn," Select * FROM user WHERE email ='$email'");} ,pada proses ini terdapat query { select * FROM user Where email =’$email’” } maksudnya query ini mengecek dalam tabel user dimana email yang ada didatabase apakah sama dengan email yang diinputkan pada variabel email.
+8. Lalu proses menghitung row, dimana dalam proses ini jika email yang diinput sama dengan yang didatabase akan diberi nilai = 1, jika email yang diinputkan tidak ada maka akan diberi nilai = 0. Codenya { $row = mysqli_num_rows($cek_email);} ,contohnya seperti berikut ini : 
+9. kemudian lanjut kedalam proses logika pengecekan data didalam row. Jika data dalam row == 1 atau ditemukan maka akan lanjut ke dalam proses seleksi password, dan jika data dalam row != 1 atau data tidak ditemukan maka akan ada alert/pemberitahuan bahwa email yang diinputkan salah atau tidak terdaftar. Codenya { if ( $row === 1 ) {} else { //alert username salah echo"<script> alert('Email salah atau Email tidak terdaftar')</script>"; }} ,seperti contoh berikut ini :
+10. Kemudian buat code untuk prosedur seleksi password, dengan fungsi { $fetch_password = mysqli_fetch_assoc($cek_email); } ,fungsi fetch ini untuk mengambil password dari database. Untuk contohnya kurang lebih seperti berikut ini :
+11. Kemudian lanjut ke perintah untuk mengecek password yang diinput itu sama atau tidak dengan password yang ada didalam database. Dengan code { $cek_password = $fetch_password['password']; } ,seperti contoh berikut ini :
+12. password yang diinput dengan yang ada didatabase,dengan
+
+code { if ( $cek_password <> $password ) {echo"<script>alert('Kata Sandi Salah')</script>";}
+
+else {echo"<script>document,location.href='maxim.php'</script>";} }
+
+disini jika $cek_password <> $password maka akan otomatis menampilkan alert/pemberitahuan bahwa Kata Sandi Salah. Sedangakan jika katasandi benar maka akan secara otomatis berpindah ke laman Maxim.com. Contohnya seperti berikut ini :
+
+
+13. Jika sudah menyelesaikan logika koneksi kedalam database. Sekarang kita lihat dahulu isi dalam tabel user yang ada di database kita. Dengan query { SELECT * FROM USER; } ,jika query tersebut dieksekusi maka akan tampil seluruh data yang ada di tabel user. Contohnya seperti berikut ini :
+14. 
 
  
