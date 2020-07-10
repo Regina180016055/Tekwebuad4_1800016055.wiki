@@ -122,23 +122,69 @@ CodeIgniter 4 adalah salah satu framework yang dapat digunakan untuk membuat apl
 4. Kemudian, membuat variabel input data, dengan code ($email = $_POST['email'];$password = $_POST['password']; ) , $email dan $password merupakan variabel. Kemudian [‘email] dan [‘password’] itu merupakan data yang nantinya akan di input pada form login. Jadi pada proses ini juga dilakukan penyimpanan data yang di POST melalui kolom email dan password. 
 ![Screenshot (118)](https://user-images.githubusercontent.com/62317330/87155964-7938ec00-c2ee-11ea-89cb-c6e2050032df.png)
 
-5. Lanjut ke dalam proses pengecekan data yang diinput dengan yang ada didatabase. Codenya {$cek_email = mysqli_query( $conn," Select * FROM user WHERE email ='$email'");} ,pada proses ini terdapat query { select * FROM user Where email =’$email’” } maksudnya query ini mengecek dalam tabel user dimana email yang ada didatabase apakah sama dengan email yang diinputkan pada variabel email.
+5. Lanjut ke dalam proses pengecekan data yang diinput dengan yang ada di database. Codenya {$cek_email = mysqli_query( $conn," Select * FROM user WHERE email ='$email'");} ,pada proses ini terdapat query ( select * FROM user Where email =’$email’” ) untuk mengecek apakah email yang dimasukkan sama dengan email yang berada pada database.
+![Screenshot (119)](https://user-images.githubusercontent.com/62317330/87156541-68d54100-c2ef-11ea-9e4d-d8bc5127dfde.png)
 
+6. Lalu proses menghitung row, dimana dalam proses ini jika email yang diinput sama dengan yang di database akan diberi nilai = 1, jika email yang diinputkan tidak ada maka akan diberi nilai = 0. Codenya ( $row = mysqli_num_rows($cek_email); ).
+![Screenshot (120)](https://user-images.githubusercontent.com/62317330/87156673-a1751a80-c2ef-11ea-857a-c989d22a8b30.png)
 
-6. Lalu proses menghitung row, dimana dalam proses ini jika email yang diinput sama dengan yang didatabase akan diberi nilai = 1, jika email yang diinputkan tidak ada maka akan diberi nilai = 0. Codenya { $row = mysqli_num_rows($cek_email);} ,contohnya seperti berikut ini : 
-7. kemudian lanjut kedalam proses logika pengecekan data didalam row. Jika data dalam row == 1 atau ditemukan maka akan lanjut ke dalam proses seleksi password, dan jika data dalam row != 1 atau data tidak ditemukan maka akan ada alert/pemberitahuan bahwa email yang diinputkan salah atau tidak terdaftar. Codenya { if ( $row === 1 ) {} else { //alert username salah echo"<script> alert('Email salah atau Email tidak terdaftar')</script>"; }} ,seperti contoh berikut ini :
-8. Kemudian buat code untuk prosedur seleksi password, dengan fungsi { $fetch_password = mysqli_fetch_assoc($cek_email); } ,fungsi fetch ini untuk mengambil password dari database. Untuk contohnya kurang lebih seperti berikut ini :
-9. Kemudian lanjut ke perintah untuk mengecek password yang diinput itu sama atau tidak dengan password yang ada didalam database. Dengan code { $cek_password = $fetch_password['password']; } ,seperti contoh berikut ini :
-10. password yang diinput dengan yang ada didatabase,dengan
+7. kemudian lanjut kedalam proses logika pengecekan data didalam row. Jika data dalam row == 1 atau ditemukan maka akan lanjut ke dalam proses seleksi password, dan jika data dalam row != 1 atau data tidak ditemukan maka akan ada alert/pemberitahuan bahwa email yang diinputkan salah atau tidak terdaftar. Codenya ( if ( $row === 1 ) {} else {  echo"<script> alert('incorrect email')</script>"; } )
+(![Screenshot (121)](https://user-images.githubusercontent.com/62317330/87156928-0892cf00-c2f0-11ea-964d-25330733130f.png)
 
-code { if ( $cek_password <> $password ) {echo"<script>alert('Kata Sandi Salah')</script>";}
+8. Kemudian buat code untuk prosedur seleksi password, dengan fungsi ( $fetch_password = mysqli_fetch_assoc($cek_email); ) ,fungsi fetch ini untuk mengambil password dari database. Untuk contohnya kurang lebih seperti berikut ini :
+![Screenshot (121)](https://user-images.githubusercontent.com/62317330/87156928-0892cf00-c2f0-11ea-964d-25330733130f.png)
 
-else {echo"<script>document,location.href='maxim.php'</script>";} }
+9. Kemudian, lanjut ke perintah untuk mengecek password yang diinput itu sama atau tidak dengan password yang ada di dalam database. Dengan code ( $cek_password = $fetch_password['password']; ).
+![Screenshot (122)](https://user-images.githubusercontent.com/62317330/87157750-4b08db80-c2f1-11ea-978c-87b882db2a22.png)
 
-disini jika $cek_password <> $password maka akan otomatis menampilkan alert/pemberitahuan bahwa Kata Sandi Salah. Sedangakan jika katasandi benar maka akan secara otomatis berpindah ke laman Maxim.com. Contohnya seperti berikut ini :
+10. password yang diinput dengan yang ada didatabase,dengan code { if ( $cek_password <> $password ) {echo"<script>alert('incorrect password')</script>";} else {echo <script>document,location.href='tampilanlogin.php'</script>";} } disini jika $cek_password <> $password maka akan otomatis menampilkan alert/pemberitahuan bahwa Kata Sandi Salah. Sedangakan jika password benar maka akan secara otomatis berpindah ke laman tampilanlogin.php . 
+![Screenshot (122)](https://user-images.githubusercontent.com/62317330/87157750-4b08db80-c2f1-11ea-978c-87b882db2a22.png)
 
+11. Jika sudah menyelesaikan logika koneksi kedalam database. Kemudian, isikan dalam tabel user yang ada di database. Dengan query ( SELECT * FROM USER; ) ,jika query tersebut dieksekusi maka akan tampil seluruh data yang ada di tabel user.
+![Screenshot (123)](https://user-images.githubusercontent.com/62317330/87159117-6674e600-c2f3-11ea-9441-55b25a776c73.png)
 
-11. Jika sudah menyelesaikan logika koneksi kedalam database. Sekarang kita lihat dahulu isi dalam tabel user yang ada di database kita. Dengan query { SELECT * FROM USER; } ,jika query tersebut dieksekusi maka akan tampil seluruh data yang ada di tabel user. Contohnya seperti berikut ini :
-12. 
+12. Kemudian kita akses lagi http://localhost/FormLogin/public/, setelah itu akan muncul tampilan Form Login. Jika langsung klik tombol login tanpa mengisi data email dan kata sandi. Maka akan muncul peringatan untuk wajib mengisi email dan kata sandi, seperti berikut:
+![Screenshot (124)](https://user-images.githubusercontent.com/62317330/87159532-19454400-c2f4-11ea-859a-9f03471264f3.png)
 
- 
+13. Sekarang  mencoba mengisi data dengan kata sandi yang salah.
+![Screenshot (125)](https://user-images.githubusercontent.com/62317330/87160266-4b0ada80-c2f5-11ea-8fc8-78f99306a171.png)
+
+14. Kemudian, mencoba login dengan email yang salah.
+![Screenshot (127)](https://user-images.githubusercontent.com/62317330/87160273-4e9e6180-c2f5-11ea-8433-4b61bed7e37e.png)
+
+15. Lalu, melakukan login dengan email dan password yang benar. maka hasilnya akan diarahkan menuju halaman tampilanlogin.php (maaf tampilanlogin.php nya belum ditambahkan cssnya 👍 )
+![Screenshot (128)](https://user-images.githubusercontent.com/62317330/87160276-4fcf8e80-c2f5-11ea-8b0e-269b413d3c52.png)
+
+### Membuat Data Registrasi Tersimpan ke dalam Database yang Telah Dibuat
+1. Pertama buka app/Models, kemudian bikin new file dengan nama M_user.php, dan masukkan code seperti berikut ini :
+![Screenshot (129)](https://user-images.githubusercontent.com/62317330/87161204-c0c37600-c2f6-11ea-8752-57c65f497cc1.png)
+
+2. Kemudian tambahkan code ( use CodeIgniter\Controller; use App\Models\M_user; ) pada file user.php 
+![Screenshot (130)](https://user-images.githubusercontent.com/62317330/87161437-1dbf2c00-c2f7-11ea-95a5-0d3d895dc1d6.png)
+
+3. Kemudian buat method regis pada file user.php yang berfungsi untuk menyimpan data inputan kedalam database. 
+![Screenshot (131)](https://user-images.githubusercontent.com/62317330/87161426-1730b480-c2f7-11ea-81c5-d65068e39db5.png)
+
+4. Kemudian tambahkan code ( action="= base_url('User/regis')?>") pada file registrasi.php ,tujuannya agar method regis di Controllers berfungsi pada menu register.
+![Screenshot (132)](https://user-images.githubusercontent.com/62317330/87161796-96be8380-c2f7-11ea-97b8-45987dad3b13.png)
+
+### Membuat Flash Data Pada Saat Berhasil Registrasi
+1. Pertama buka file user.php difolder app/Controllers. Setelah itu tambahkan code ( session()-> setFlashdata('message','Registrasi'); )
+![Screenshot (133)](https://user-images.githubusercontent.com/62317330/87162092-0b91bd80-c2f8-11ea-8d2a-5e16bd4d6143.png)
+
+2. Kemudian panggil bagian message yang dibuat pada file User.php di file login.php. Code berikut ini akan menampilkan pemberitahuan jika registrasi berhasil. 
+![Screenshot (134)](https://user-images.githubusercontent.com/62317330/87162409-7642f900-c2f8-11ea-991e-66c862df7e3c.png)
+
+3. Lalu kita buka menu register di http://localhost/FormLogin/public/user/register. Akan muncul tampilan Form Registrasi, kemudian isi data seperti berikut ini :
+![Screenshot (135)](https://user-images.githubusercontent.com/62317330/87162641-c9b54700-c2f8-11ea-9a36-0dfae5798b26.png)
+
+4. Klik Register, kemudian akan tampil Flash Data yang mengarahkan kepada form login, yang artinya registrasi berhasil.
+![Screenshot (136)](https://user-images.githubusercontent.com/62317330/87162920-2f093800-c2f9-11ea-85ea-3ecead91184a.png)
+
+5. Secara otomatis data inputan registrasi tersimpan langsung ke dalam database sistem-login
+![Screenshot (137)](https://user-images.githubusercontent.com/62317330/87162927-303a6500-c2f9-11ea-876f-eee9435ff9a2.png)
+
+## Penutup
+Alhamdulillah, puja beserta puji syukur kehadirat Allah yang telah mencurahkan segala nikmat hingga detik ini. Alhamdulillah tugas membuat login form dan form registrasi telah tuntas dengan tepat waktu. Semoga dapat memberikan manfaat serta keberkahan aamiin yaa robbal alamin... Terimakasih juga kepada dosen pengampu teknologi web lanjut, teman-teman seperjuangan, dan pihak-pihak yang telah memberikan support.
+
+**Bersyukur adalah kunci kebahagiaan 🥇 **
