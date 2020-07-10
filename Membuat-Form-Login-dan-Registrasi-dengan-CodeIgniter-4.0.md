@@ -10,49 +10,126 @@ CodeIgniter 4 adalah salah satu framework yang dapat digunakan untuk membuat apl
 ### * Membuat Login Form
 1. Pertama download installer CodeIgniter 4 
 2. kemudian lanjut ketahapan pemasangan CodeIgniter dengan cara extract file yang sudah di download
-3. hasil extract file CodeIgniter 4 di copy kedalam file xampp/htdoct 
+![image](https://user-images.githubusercontent.com/62317330/87119936-e4b09880-c2b1-11ea-8c77-9d1be7d5bbf0.png)
+
+3. hasil extract file CodeIgniter 4 di copy kedalam file xampp/htdoct
+![Screenshot (84)](https://user-images.githubusercontent.com/62317330/87120121-4bce4d00-c2b2-11ea-8dc4-69f08f3610da.png) 
+
 4. untuk mengetahui apakah CodeIgniter 4 telah berjalan dengan baik dapat mengetesnya dengan cara memasukkan perintah php spark serve pada lokasi tempat file CodeIgniter yang telah di extract  
-5. file yang telah dicopy dapat di rename agar memudahkan dalam pencarian kali ini namanya adalah sistem-login
+![Screenshot (86)](https://user-images.githubusercontent.com/62317330/87120216-8801ad80-c2b2-11ea-9cf7-f166a72a5254.png)
+
+![Screenshot (87)](https://user-images.githubusercontent.com/62317330/87120223-8afc9e00-c2b2-11ea-849a-2ef76859aaba.png)
+
+5. file yang telah dicopy dapat di rename agar memudahkan dalam pencarian kali ini namanya adalah Form Login
+
 6. membuat database yang berisi table dengan fields id, firstname, lastname, email, password, date_created, date_upload
+![Screenshot (88)](https://user-images.githubusercontent.com/62317330/87120440-fd6d7e00-c2b2-11ea-8e74-69690d2214ca.png)
+
 7. isikan data pada database yang telah dibuat seperti berikut
+![Screenshot (89)](https://user-images.githubusercontent.com/62317330/87120447-01010500-c2b3-11ea-875a-10b3be1a5314.png)
+
 8. lalu, buka aplikasi editor untuk memulai membuat code
-9. membuka file App.php yang berlokasi pada folder App/Config kemudian ubahlah url yang tertera pada public $baseURL dengan url localhost yaitu http://localhost/sistem-login/public/ dan pada line 36 hapus index.html sehingga nantinya akan kosong
+
+9. membuka file App.php yang berlokasi pada folder App/Config kemudian ubahlah url yang tertera pada public $baseURL dengan url localhost yaitu http://localhost/FormLogin/public/ dan pada line 36 hapus index.html sehingga nantinya akan kosong
+![Screenshot (90)](https://user-images.githubusercontent.com/62317330/87120633-7f5da700-c2b3-11ea-9087-fc8a83100a13.png)
+
 10. masih di folder convig, lalu pilih file database.php. ubahlah kode sehingga menjadi seperti dibawah ini
+![Screenshot (91)](https://user-images.githubusercontent.com/62317330/87121325-1e36d300-c2b5-11ea-8c23-f7bd07683cb6.png)
+
 11. kemudian pilih file dengan nama env rename file tersebut hingga menjadi (.env) dan pada line 17 ubahlah kode menjadi  CI_ENVIRONMENT = development . Seperti berikut ini :
-12. kali ini dalam membuat form login dan registrasi menggunakan template dari stisla, download template, lalu ekxtract, kemudian hasil extract copy ke folder template(buat terdahulu) pada folder sistem-login/public/template kemudian paste
-13.  Kemudian pilih folder app/config/Views , setelah di dalam folder Views buatlah folder dengan nama  templates  yang dimana disini akan berisi beberapa file. Setelah itu kita buat file didalam folder tersebut { content.php, footer.php, header.php, wrapper.php }. Jadi didalam folder { templates } terdapat 4 file php yaitu { header, content, footer, dan wrapper }. Seperti contoh berikut ini :
+![Screenshot (92)](https://user-images.githubusercontent.com/62317330/87121409-43c3dc80-c2b5-11ea-9c91-fd7b3f4685a4.png)
+
+12. kali ini dalam membuat form login dan registrasi menggunakan template dari stisla, download template, lalu ekxtract, kemudian hasil extract copy ke folder template(buat terdahulu) pada folder FormLogin/public/template kemudian paste
+![Screenshot (93)](https://user-images.githubusercontent.com/62317330/87121845-4b37b580-c2b6-11ea-9635-25a42170e816.png)
+
+13.  Kemudian pilih folder app/config/Views , kemudian buatlah folder dengan nama  templates  yang dimana disini akan berisi beberapa file. Setelah itu kita buat file didalam folder tersebut  yaitu file content.php, footer.php, header.php, wrapper.php . Jadi didalam folder. Seperti contoh berikut ini :
+![Screenshot (94)](https://user-images.githubusercontent.com/62317330/87121847-4bd04c00-c2b6-11ea-9e90-ad6a1f226e80.png)
+
 14. Kemudian masih di dalam folder Views, kita membuat 2 file baru yaitu login.php dan register.php . Dimana code dalam file ini nantinya akan kita panggil menjadi tampilan awal login form dan register.
-15. Buka folder public/template/pages kemudian pilih { auth-login.html }, copy semua kode yang ada ke file login.php
+![Screenshot (95)](https://user-images.githubusercontent.com/62317330/87121850-4d017900-c2b6-11ea-8f90-e0e82714a0df.png)
+
+15. Buka folder public/template/pages, kemudian pilih file auth-login.html, copy semua kode yang ada ke file login.php
+
 16. seluruh kode yang ada di login.php akan terbagi menjadi 3, yaitu bagian header kodenya akan dipindah ke file header.php. bagian footer kodenya akan dipindah ke file footer.php dan bagian isi akan tetap pada login.php
-17. Selanjutnya buka folder Controllers kemudian buat file { User.php } fungus file ini yaitu sebagai controllers .
+- file login.php
+![Screenshot (96)](https://user-images.githubusercontent.com/62317330/87122156-e597f900-c2b6-11ea-925c-3ed907dba415.png)
+
+- file footer
+![Screenshot (97)](https://user-images.githubusercontent.com/62317330/87122157-e6308f80-c2b6-11ea-8d73-903f2d4706c3.png)
+
+-file header.php
+![Screenshot (98)](https://user-images.githubusercontent.com/62317330/87122160-e892e980-c2b6-11ea-8f39-24fdabad835a.png)
+
+17. Selanjutnya buka folder Controllers pada folder App, kemudian buat file User.php yang berfungsi sebagai controllers.
+![Screenshot (99)](https://user-images.githubusercontent.com/62317330/87122402-635c0480-c2b7-11ea-9f7a-0a6667694707.png)
+
 18. Lalu pindah ke folder Views/templates/content.php . Isi code seperti berikut ini di dalam file content.php :
-19. Kemudian pindah ke file { wrapper.php } , tambahkanlah code seperti berikut ini :
-20. Sekarang kembali lagi kedalam folder Controllers/User.php, tambahkanlah code seperti berikut ini : [fungsi code disini merupakan untuk mengatur data yang akan tampil ]
-21. Kemudian buka folder Config dan pilih file Router.php. Ubah file pada line ke 19 dan 33 { dari Home menjadi User } disini penggantian Controllers dilakukan karena fungsi tampil sudah dibuat didalam file User.php
-22. Kemudian buka file header.php, buat link_url untuk menyesuaikan file yang berada di folder lain seperti pada line 14 dan 15 yang diblok biru. { = base_url('template') ?> } maksudnya link url buat menyamakan data yang berada di folder template agar sesuai dengan css ataupun js nya.
-23. Setelah selesai, kita mencoba mengakses localhost:8080 untuk melihat hasil dari codingan login form. Seperti berikut ini tampilannya :
+![Screenshot (100)](https://user-images.githubusercontent.com/62317330/87122506-9dc5a180-c2b7-11ea-8ddf-788c2326fa3e.png)
+
+19. Kemudian pada file  wrapper.php, tambahkanlah code seperti berikut ini :
+![Screenshot (101)](https://user-images.githubusercontent.com/62317330/87122661-ef6e2c00-c2b7-11ea-9dd1-c02e60ac9afb.png)
+
+20. Sekarang kembali lagi kedalam folder Controllers/User.php, tambahkanlah code seperti berikut ini : [fungsi code disini merupakan untuk mengatur data yang akan tampil pada saat menjalankan localhost atau link url yang telah diatur pada file App.php]
+![Screenshot (102)](https://user-images.githubusercontent.com/62317330/87148638-59e79200-c2e1-11ea-8154-22eb9d7d2ed5.png)
+
+21. Kemudian buka folder Config dan pilih file Router.php. Ubah file pada line ke 19 dan 33 ( dari Home menjadi User ) untuk penggantian Controllers dilakukan karena fungsi tampil sudah dibuat didalam file User.php .
+![Screenshot (103)](https://user-images.githubusercontent.com/62317330/87149055-20fbed00-c2e2-11ea-9b4a-482cc46263fa.png)
+
+22. Kemudian buka file header.php, buat link_url untuk menyesuaikan file yang berada di folder lain. Masukkan kode pada line 14 dan 15 ( <?= base_url('template') ?> ) maksudnya link url buat menyamakan data yang berada di folder template agar sesuai dengan css ataupun js nya.
+![Screenshot (104)](https://user-images.githubusercontent.com/62317330/87149060-222d1a00-c2e2-11ea-886d-6f977feb662b.png)
+
+23. Setelah selesai, kita mencoba mengakses http://localhost/FormLogin/public/ untuk melihat hasil dari codingan FormLogin. Seperti berikut ini tampilannya :
+![Screenshot (105)](https://user-images.githubusercontent.com/62317330/87152656-b00c0380-c2e8-11ea-9602-d81fa6ce36f5.png)
 
 ### Membuat Form Registrasi
-1. pilih file { auth-register.html } yang berada di folder Public/pages. Kemudian salin seluruh code dan paste ke dalam file { register } dalam folder app/Views
+1. pilih file auth-register.html  yang berada di folder FormLogin/Public/template/pages. Kemudian salin seluruh code dan paste ke dalam file register.php yang telah dibuat sebelumnya dalam folder app/Views.
+![Screenshot (106)](https://user-images.githubusercontent.com/62317330/87152971-43453900-c2e9-11ea-8d65-e705b2d09281.png)
+
+![Screenshot (107)](https://user-images.githubusercontent.com/62317330/87153079-74be0480-c2e9-11ea-8d2e-3098ca0d77ed.png)
+
 2. Setelah data di copy, kita akan menghapus bagian header dan footer. Karena bagian header dan footer tadi sudah dibuat pada file header.php dan footer.php
+- hapus header
+![Screenshot (108)](https://user-images.githubusercontent.com/62317330/87153874-c0bd7900-c2ea-11ea-9cca-0066c528d94e.png)
+
+-hapus footer
+![Screenshot (110)](https://user-images.githubusercontent.com/62317330/87153914-d3d04900-c2ea-11ea-82dc-abd96bf42275.png)
+
 3. Buka folder Controllers kemudian tambahkan code berikut pada file User.php. Penambahan method ini berfungsi agar dapat menampilkan menu register.
-4. Setelah selesai kita coba mengaksenya dengan localhost/praktik/public/user/register .php , nanti akan muncul tampilan seperti berikut ini. Jika tampilannya tidak sesuai bisa diatur sesuai dengan keinginan kita di folder app/config/Views/register.php .
-5. Kemudian kita membuat link url untuk pindah dari login form ke menu register { jadi ketika kita di dalam menu login kita cukup menekan buat akun untuk secara otomatis pindah ke laman register } seperti contoh gambar yang diberi tanda hijau : 
-Caranya dengan menambahkan sedikit code { } pada bagian buat akun. Tujuan dari menambahkan code tersebut agar ketika kita mengklik { Buat Akun } maka akan secara otomatis berpindah ke laman register.
+![Screenshot (111)](https://user-images.githubusercontent.com/62317330/87154015-0e39e600-c2eb-11ea-91e9-17af81b793a2.png)
+
+4. Setelah selesai kita coba mengaksenya dengan localhost/FormLogin/public/user/register .php , nanti akan muncul tampilan seperti berikut ini. (Jika tampilannya tidak sesuai bisa diatur sesuai dengan keinginan kita di folder app/config/Views/register.php)
+![Screenshot (112)](https://user-images.githubusercontent.com/62317330/87154175-535e1800-c2eb-11ea-89dc-8d7e01e27b75.png)
+
+5. Kemudian kita membuat link url untuk pindah dari login form ke menu register, jadi ketika berada di dalam form login kita cukup menekan "create account" untuk secara otomatis pindah ke halaman form registrasi.
+- klik create account
+![Screenshot (113)](https://user-images.githubusercontent.com/62317330/87154387-b6e84580-c2eb-11ea-8ea0-467315e5b772.png)
+
+-langsung menuju ke halaman form registrasi
+![Screenshot (112)](https://user-images.githubusercontent.com/62317330/87154489-e72fe400-c2eb-11ea-9e32-c7ef3b167ab6.png)
 
 ### Membuat Login Form Terhubung dengan Database
-1. Pertama karena pada template tidak ada { name } pada tombol button, maka kita beri name terlebih dahulu. Untuk code nya cukup { name=”login” } , seperti berikut ini :
-2. Kemudian kita mengecek apakah tombol button berfungsi jika kita klik tombol Login . Yaitu dengan memberi code logika { if (isset($_POST[‘login’])) { echo”Tombol berhasil”; ?> } seperti berikut ini :
-3. Kemudian kita mengakses login form, dan isi email dan kata sandinya. Dikarenakan disini belum masuk pada koneksi dengan data yang berada di database. Jadi datanya bisa sembarang seperti dicontoh berikut ini :
-4. Setelah itu kita membuat file koneksi terlebih dahulu. Untuk codenya { } , disini perintah mysqli_connect itu menghubung kan ke sql atau database. Kemudian (“localhost”,”root”,””,”prak”) itu maksudnya localhost karena kita berada di dalam folder htdoc xampp, root itu user dari database, yang kosong itu merupakan katasandi database { jika ada diisi, dan jika tidak ada bisa dikosongkan } , dan prak itu adalah nama database yang kita buat tadi. Contohnya kurang lebih seperti berikut ini :
-5. Kemudian kita buat button login jika diklik maka akan mengakses koneksi yang telah kita bua tadi. Yaitu dengan code { include"../koneksi.php";} , ../ itu maksudnya letak file koneksi.php berada di luar folder Views. Contohnya seperti berikut ini :
-6. Kemudian kita membuat variabel inputan data, dengan code {$email = $_POST['email'];$password = $_POST['password'];} , $email dan $password merupakan variabel. Kemudian [‘email] dan [‘password’] itu merupakan data yang nantinya kita input di login form. Jadi pada proses ini juga dilakukan penyimpanan data yang diPOST melalui kolom email dan password. Untuk contoh kodingannya kurang lebih seperti berikut ini :
-7. Lanjut ke dalam proses pengecekan data yang diinput dengan yang ada didatabase. Codenya {$cek_email = mysqli_query( $conn," Select * FROM user WHERE email ='$email'");} ,pada proses ini terdapat query { select * FROM user Where email =’$email’” } maksudnya query ini mengecek dalam tabel user dimana email yang ada didatabase apakah sama dengan email yang diinputkan pada variabel email.
-8. Lalu proses menghitung row, dimana dalam proses ini jika email yang diinput sama dengan yang didatabase akan diberi nilai = 1, jika email yang diinputkan tidak ada maka akan diberi nilai = 0. Codenya { $row = mysqli_num_rows($cek_email);} ,contohnya seperti berikut ini : 
-9. kemudian lanjut kedalam proses logika pengecekan data didalam row. Jika data dalam row == 1 atau ditemukan maka akan lanjut ke dalam proses seleksi password, dan jika data dalam row != 1 atau data tidak ditemukan maka akan ada alert/pemberitahuan bahwa email yang diinputkan salah atau tidak terdaftar. Codenya { if ( $row === 1 ) {} else { //alert username salah echo"<script> alert('Email salah atau Email tidak terdaftar')</script>"; }} ,seperti contoh berikut ini :
-10. Kemudian buat code untuk prosedur seleksi password, dengan fungsi { $fetch_password = mysqli_fetch_assoc($cek_email); } ,fungsi fetch ini untuk mengambil password dari database. Untuk contohnya kurang lebih seperti berikut ini :
-11. Kemudian lanjut ke perintah untuk mengecek password yang diinput itu sama atau tidak dengan password yang ada didalam database. Dengan code { $cek_password = $fetch_password['password']; } ,seperti contoh berikut ini :
-12. password yang diinput dengan yang ada didatabase,dengan
+1. Pada template tidak terdapat (name) pada tombol button, maka memberikan (name) terlebih dahulu. Untuk code nya cukup dengan ( name=”login”) , seperti berikut ini :
+
+
+2. Kemudian, membuat file koneksi.php di dalam folder Form Login.  Pada file Koneksi.php perintah mysqli_connect itu menghubungkan ke sql atau database. Kemudian (“localhost”,”root”,””,”sistem-login”) maksudnya localhost karena kita berada di dalam folder htdoc xampp, root itu user dari database, yang kosong itu merupakan katasandi database ( jika ada diisi, dan jika tidak ada bisa dikosongkan ) , dan sistem-loginitu adalah nama database yang kita buat tadi. Contohnya kurang lebih seperti berikut ini :
+![Screenshot (115)](https://user-images.githubusercontent.com/62317330/87155340-5f4ad980-c2ed-11ea-96da-f07d8f72da35.png)
+
+![Screenshot (116)](https://user-images.githubusercontent.com/62317330/87155383-7093e600-c2ed-11ea-8a88-84bfd47e6810.png)
+
+3. Kemudian, membuat button login apabila diklik maka akan mengakses koneksi yang telah dibuat tadi, yaitu dengan code ( include"../koneksi.php";) maksudnya letak file koneksi.php berada di luar folder Views.
+![Screenshot (117)](https://user-images.githubusercontent.com/62317330/87155714-0465b200-c2ee-11ea-81cb-94bf1fc9d266.png)
+
+4. Kemudian, membuat variabel input data, dengan code ($email = $_POST['email'];$password = $_POST['password']; ) , $email dan $password merupakan variabel. Kemudian [‘email] dan [‘password’] itu merupakan data yang nantinya akan di input pada form login. Jadi pada proses ini juga dilakukan penyimpanan data yang di POST melalui kolom email dan password. 
+![Screenshot (118)](https://user-images.githubusercontent.com/62317330/87155964-7938ec00-c2ee-11ea-89cb-c6e2050032df.png)
+
+5. Lanjut ke dalam proses pengecekan data yang diinput dengan yang ada didatabase. Codenya {$cek_email = mysqli_query( $conn," Select * FROM user WHERE email ='$email'");} ,pada proses ini terdapat query { select * FROM user Where email =’$email’” } maksudnya query ini mengecek dalam tabel user dimana email yang ada didatabase apakah sama dengan email yang diinputkan pada variabel email.
+
+
+6. Lalu proses menghitung row, dimana dalam proses ini jika email yang diinput sama dengan yang didatabase akan diberi nilai = 1, jika email yang diinputkan tidak ada maka akan diberi nilai = 0. Codenya { $row = mysqli_num_rows($cek_email);} ,contohnya seperti berikut ini : 
+7. kemudian lanjut kedalam proses logika pengecekan data didalam row. Jika data dalam row == 1 atau ditemukan maka akan lanjut ke dalam proses seleksi password, dan jika data dalam row != 1 atau data tidak ditemukan maka akan ada alert/pemberitahuan bahwa email yang diinputkan salah atau tidak terdaftar. Codenya { if ( $row === 1 ) {} else { //alert username salah echo"<script> alert('Email salah atau Email tidak terdaftar')</script>"; }} ,seperti contoh berikut ini :
+8. Kemudian buat code untuk prosedur seleksi password, dengan fungsi { $fetch_password = mysqli_fetch_assoc($cek_email); } ,fungsi fetch ini untuk mengambil password dari database. Untuk contohnya kurang lebih seperti berikut ini :
+9. Kemudian lanjut ke perintah untuk mengecek password yang diinput itu sama atau tidak dengan password yang ada didalam database. Dengan code { $cek_password = $fetch_password['password']; } ,seperti contoh berikut ini :
+10. password yang diinput dengan yang ada didatabase,dengan
 
 code { if ( $cek_password <> $password ) {echo"<script>alert('Kata Sandi Salah')</script>";}
 
@@ -61,7 +138,7 @@ else {echo"<script>document,location.href='maxim.php'</script>";} }
 disini jika $cek_password <> $password maka akan otomatis menampilkan alert/pemberitahuan bahwa Kata Sandi Salah. Sedangakan jika katasandi benar maka akan secara otomatis berpindah ke laman Maxim.com. Contohnya seperti berikut ini :
 
 
-13. Jika sudah menyelesaikan logika koneksi kedalam database. Sekarang kita lihat dahulu isi dalam tabel user yang ada di database kita. Dengan query { SELECT * FROM USER; } ,jika query tersebut dieksekusi maka akan tampil seluruh data yang ada di tabel user. Contohnya seperti berikut ini :
-14. 
+11. Jika sudah menyelesaikan logika koneksi kedalam database. Sekarang kita lihat dahulu isi dalam tabel user yang ada di database kita. Dengan query { SELECT * FROM USER; } ,jika query tersebut dieksekusi maka akan tampil seluruh data yang ada di tabel user. Contohnya seperti berikut ini :
+12. 
 
  
